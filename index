@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="FACEIT Downloader — an independent project exploring match demo management and CS2 replay tools.">
+  <title>FACEIT Downloader — CS2 Match Tools</title>
+  <style>
+    :root{--bg:#101010;--panel:#191919;--panel2:#202020;--text:#f5f5f5;--muted:#a5a5a5;--line:#303030;--orange:#ff6a00;--orange2:#ff8533;--green:#70d6a0}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.04em}
+    .mark{width:34px;height:34px;border-radius:10px;background:var(--orange);display:grid;place-items:center;color:#111;font-weight:950;font-size:20px}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:650;margin-top:-4px}
+    .navlinks{display:flex;align-items:center;gap:26px;color:#c7c7c7;font-size:13px}
+    .lang{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer}
+    .hero{padding:92px 0 74px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #ff6a0025;border-radius:50%;right:-120px;top:-230px;box-shadow:0 0 0 45px #ff6a0008,0 0 0 95px #ff6a0005;pointer-events:none}
+    .eyebrow{color:var(--orange2);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;max-width:780px;margin:22px 0}
+    h1 span{color:var(--orange)}
+    .lead{color:#bdbdbd;max-width:660px;font-size:18px;line-height:1.7}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:9px;font-weight:750;font-size:13px;border:1px solid var(--line)}
+    .primary{background:var(--orange);color:#111;border-color:var(--orange)}
+    .secondary{background:var(--panel);color:var(--text)}
+    .notice{margin-top:28px;padding:13px 16px;border:1px solid #ff6a0048;background:#ff6a0010;border-radius:10px;color:#c9b6a8;font-size:12px;max-width:760px}
+    section{padding:66px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    h2{font-size:30px;letter-spacing:-.035em;margin:8px 0 0}
+    .sub{color:var(--muted);max-width:470px;font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;min-height:170px}
+    .icon{width:38px;height:38px;border-radius:10px;background:#ff6a001a;color:var(--orange);display:grid;place-items:center;font-size:19px;margin-bottom:20px}
+    .card h3{margin:0 0 7px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .status{display:inline-block;margin-top:13px;color:var(--orange2);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .step{padding:20px;border-left:2px solid var(--orange);background:linear-gradient(90deg,#ff6a000c,transparent);border-radius:0 12px 12px 0}
+    .num{font-size:11px;color:var(--orange);font-weight:900;letter-spacing:.14em}
+    .step h3{font-size:15px;margin:8px 0}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .contact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .contact p{color:var(--muted);font-size:13px;max-width:580px;margin-bottom:0}
+    footer{padding:28px 0 40px;color:#777;font-size:11px}
+    footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px){.navlinks{display:none}.hero{padding:70px 0 55px}.grid,.steps{grid-template-columns:1fr}.section-head{display:block}.sub{margin-top:12px}.contact{display:block}.contact .btn{margin-top:18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="mark">F</span>
+      <span>FACEIT DOWNLOADER<small>INDEPENDENT CS2 PROJECT</small></span>
+    </a>
+    <nav class="navlinks"><a href="#about" data-en="About" data-ru="О проекте">About</a><a href="#features" data-en="Planned features" data-ru="Возможности">Planned features</a><a href="#roadmap" data-en="Roadmap" data-ru="План разработки">Roadmap</a></nav>
+    <button class="lang" id="langBtn" type="button">RU</button>
+  </div>
+</header>
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow" data-en="Independent community project" data-ru="Независимый проект сообщества">Independent community project</div>
+    <h1 data-en-html="Your CS2 matches.<br><span>More control.</span>" data-ru-html="Твои матчи CS2.<br><span>Больше контроля.</span>">Your CS2 matches.<br><span>More control.</span></h1>
+    <p class="lead" data-en="FACEIT Downloader is an independent desktop project focused on making Counter-Strike 2 match demos easier to organize, explore and export." data-ru="FACEIT Downloader — независимый десктопный проект, цель которого — упростить управление демо-записями матчей Counter-Strike 2, их просмотр и экспорт.">FACEIT Downloader is an independent desktop project focused on making Counter-Strike 2 match demos easier to organize, explore and export.</p>
+    <div class="actions">
+      <a class="btn primary" href="#features" data-en="Explore the project ↗" data-ru="О проекте ↗">Explore the project ↗</a>
+      <a class="btn secondary" href="#roadmap" data-en="View roadmap" data-ru="План разработки">View roadmap</a>
+    </div>
+    <div class="notice" data-en="Development status: early prototype. Features shown below are planned and may not be available yet. Automatic demo downloads depend on access and permissions provided by FACEIT." data-ru="Статус разработки: ранний прототип. Перечисленные ниже функции находятся в планах и могут быть пока недоступны. Автоматическое скачивание демок зависит от доступа и разрешений, предоставляемых FACEIT.">Development status: early prototype. Features shown below are planned and may not be available yet. Automatic demo downloads depend on access and permissions provided by FACEIT.</div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow" data-en="About the project" data-ru="О проекте">About the project</div><h2 data-en="Built around the demo" data-ru="Всё вокруг демо-записи">Built around the demo</h2></div><p class="sub" data-en="The goal is a simple workflow: find a match, inspect its demo, choose a player or round, and create a video clip." data-ru="Цель — простой процесс: найти матч, открыть демо, выбрать игрока или раунд и подготовить видеоклип.">The goal is a simple workflow: find a match, inspect its demo, choose a player or round, and create a video clip.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">↗</div><h3 data-en="Match lookup" data-ru="Поиск матча">Match lookup</h3><p data-en="Start with a public FACEIT match URL and display available match information." data-ru="Начать с публичной ссылки на матч FACEIT и показать доступную информацию о нём.">Start with a public FACEIT match URL and display available match information.</p><span class="status" data-en="In development" data-ru="В разработке">In development</span></article>
+        <article class="card"><div class="icon">◉</div><h3 data-en="Player POV" data-ru="Перспектива игрока">Player POV</h3><p data-en="Explore the long-term goal of switching between player perspectives in a CS2 demo." data-ru="Изучаем возможность переключения между перспективами игроков в демо CS2.">Explore the long-term goal of switching between player perspectives in a CS2 demo.</p><span class="status" data-en="Planned" data-ru="В планах">Planned</span></article>
+        <article class="card"><div class="icon">▣</div><h3 data-en="Round export" data-ru="Экспорт раундов">Round export</h3><p data-en="Select a round or time range and prepare a video export workflow." data-ru="Выбрать раунд или временной отрезок и подготовить экспорт видео.">Select a round or time range and prepare a video export workflow.</p><span class="status" data-en="Planned" data-ru="В планах">Planned</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow" data-en="Planned features" data-ru="Запланированные функции">Planned features</div><h2 data-en="One match. Multiple ways to review." data-ru="Один матч — разные способы просмотра.">One match. Multiple ways to review.</h2></div><p class="sub" data-en="The feature set will depend on the demo format, available data and permitted FACEIT integrations." data-ru="Набор функций будет зависеть от формата демо, доступных данных и разрешённых интеграций FACEIT.">The feature set will depend on the demo format, available data and permitted FACEIT integrations.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">⌖</div><h3 data-en="2D tactical overview" data-ru="Тактическая 2D-карта">2D tactical overview</h3><p data-en="A round timeline and player-position overview, where supported by parsed demo data." data-ru="Таймлайн раундов и обзор позиций игроков, если это поддерживается данными демо.">A round timeline and player-position overview, where supported by parsed demo data.</p></article>
+        <article class="card"><div class="icon">▶</div><h3 data-en="3D demo viewing" data-ru="3D-просмотр демо">3D demo viewing</h3><p data-en="A replay experience using the Counter-Strike 2 demo playback tools." data-ru="Просмотр повтора с использованием инструментов воспроизведения демо Counter-Strike 2.">A replay experience using the Counter-Strike 2 demo playback tools.</p></article>
+        <article class="card"><div class="icon">⇩</div><h3 data-en="Video export" data-ru="Экспорт видео">Video export</h3><p data-en="Create MP4 clips from selected player POVs and chosen round ranges, if technically supported." data-ru="Создание MP4-клипов с выбранной перспективой игрока и диапазоном раундов, если это будет технически возможно.">Create MP4 clips from selected player POVs and chosen round ranges, if technically supported.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow" data-en="Roadmap" data-ru="План разработки">Roadmap</div><h2 data-en="Desktop first. Mobile next." data-ru="Сначала ПК. Затем телефоны.">Desktop first. Mobile next.</h2></div><p class="sub" data-en="The project is being developed in stages, starting with a Windows desktop prototype." data-ru="Проект разрабатывается поэтапно: сначала прототип для Windows.">The project is being developed in stages, starting with a Windows desktop prototype.</p></div>
+      <div class="steps">
+        <div class="step"><div class="num">01 / NOW</div><h3 data-en="Windows prototype" data-ru="Прототип для Windows">Windows prototype</h3><p data-en="Interface, language and theme settings, match-link workflow and API integration research." data-ru="Интерфейс, языки и темы, обработка ссылки на матч и изучение API-интеграции.">Interface, language and theme settings, match-link workflow and API integration research.</p></div>
+        <div class="step"><div class="num">02 / NEXT</div><h3 data-en="Demo tools" data-ru="Инструменты демо">Demo tools</h3><p data-en="Demo parsing, player perspectives, round navigation and video export." data-ru="Парсинг демо, перспективы игроков, навигация по раундам и экспорт видео.">Demo parsing, player perspectives, round navigation and video export.</p></div>
+        <div class="step"><div class="num">03 / LATER</div><h3 data-en="Mobile companion" data-ru="Мобильная версия">Mobile companion</h3><p data-en="A mobile experience for match history, reviewing and managing exported clips." data-ru="Мобильная версия для истории матчей, просмотра и управления экспортированными клипами.">A mobile experience for match history, reviewing and managing exported clips.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="contact"><div><div class="eyebrow" data-en="Project information" data-ru="Информация о проекте">Project information</div><h2 data-en="Independent development" data-ru="Независимая разработка">Independent development</h2><p data-en="This is an independent, community-made project. It is not an official FACEIT product and is not affiliated with, endorsed by, or sponsored by FACEIT. FACEIT and Counter-Strike are trademarks of their respective owners." data-ru="Это независимый проект сообщества. Он не является официальным продуктом FACEIT и не связан с FACEIT, не одобрен и не спонсируется этой компанией. FACEIT и Counter-Strike — товарные знаки соответствующих правообладателей.">This is an independent, community-made project. It is not an official FACEIT product and is not affiliated with, endorsed by, or sponsored by FACEIT. FACEIT and Counter-Strike are trademarks of their respective owners.</p></div><a class="btn secondary" href="#about" data-en="Back to overview ↑" data-ru="К началу ↑">Back to overview ↑</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 FACEIT Downloader — Independent project</span><span data-en="No affiliation with FACEIT." data-ru="Не связан с FACEIT.">No affiliation with FACEIT.</span></div></footer>
+<script>
+  const btn=document.getElementById('langBtn');
+  let lang='en';
+  btn.addEventListener('click',()=>{
+    lang=lang==='en'?'ru':'en';
+    document.documentElement.lang=lang;
+    btn.textContent=lang==='en'?'RU':'EN';
+    document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
+    document.querySelectorAll('[data-en-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);
+  });
+</script>
+</body>
+</html>
